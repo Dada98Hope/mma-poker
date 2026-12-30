@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="noir" data-tone="dark" data-deck="2color">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <meta name="theme-color" content="#07080A">
+  <meta name="description" content="An MMA career where every fight is a heads-up poker match and your chips are your health.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MMA-Poker">
+  <title>MMA-Poker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/octagon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/octagon-180.png">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sheet.css">
+  <link rel="stylesheet" href="css/ring.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/gym.css">
+</head>
+<body>
+  <section id="start" class="screen" hidden></section>
+  <section id="gym" class="screen" hidden></section>
+
+  <section id="ring" class="screen" hidden>
+    <header class="bar">
+      <button class="icon-btn" id="btn-menu" aria-label="Fight menu"></button>
+      <div class="bar-info" id="bar-info"></div>
+      <button class="score-btn" id="btn-score" aria-label="Scorecard"></button>
+      <button class="icon-btn" id="btn-sound" aria-label="Sound"></button>
+    </header>
+    <main class="arena" id="arena">
+      <div class="canvas">
+        
+        <button class="corner foe blue" id="corner-foe" aria-label="About your opponent"><span class="face"></span><span class="who"><span class="who-top"><span class="who-name"></span><span class="health tabular"></span></span><span class="life"><i class="lag"></i><i class="now"></i><i class="extra"></i></span><span class="who-foot"></span></span></button>
+        <div class="foe-cards" id="foe-cards"></div>
+        <div class="say" id="say" role="status" hidden></div>
+        <div class="centre"><div class="pot" id="pot"></div><div class="board" id="board"></div><div class="feed" id="feed" role="status"></div></div>
+        <div class="hand"><div class="hero-meta" id="hero-meta"></div><div class="hero-cards" id="hero-cards"></div><div class="rank-bar" id="rank-bar" aria-hidden="true"></div></div>
+        <div class="corner you red" id="corner-you"><span class="face"></span><span class="who"><span class="who-top"><span class="who-name"></span><span class="health tabular"></span></span><span class="life"><i class="lag"></i><i class="now"></i><i class="extra"></i></span><span class="who-foot"></span></span></div>
+      </div>
+      <div id="fx" aria-hidden="true"></div>
+    </main>
+    <div class="tray" id="raise-tray" hidden>
+      <div class="tray-head"><span id="raise-hand"></span><strong class="tabular" id="raise-value"></strong><button class="icon-btn small" id="raise-close" aria-label="Close bet sizing"></button></div>
+      <div class="presets" id="raise-presets"></div>
+      <div class="raise-slide"><button class="step" id="raise-minus" aria-label="Bet less">−</button><input type="range" id="raise-slider" min="0" max="1000" aria-label="Bet size"><button class="step" id="raise-plus" aria-label="Bet more">+</button></div>
+    </div>
+    <footer class="dock" id="dock"></footer>
+  </section>
+
+  <dialog id="sheet"></dialog>
+  <div id="toast" role="status" popover="manual"></div>
+  <noscript>MMA-Poker needs JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
