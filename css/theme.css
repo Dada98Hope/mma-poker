@@ -1,0 +1,8 @@
+/* What this game adds to the themes: a red corner, a blue one, and gold for belts. */
+:root {
+  --red: #E5433F;
+  --blue: #4A84F0;
+  --gold: #E9BE5A;
+  --anim-scale: 1;
+}
+[data-tone="light"] { --red: #C8322F; --blue: #2F63C4; --gold: #86600C; }
