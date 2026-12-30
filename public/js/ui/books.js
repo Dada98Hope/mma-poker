@@ -5,7 +5,7 @@ import { CUPS, age, beltsOf, dateText, scoutReport, yearOf } from '../career/car
 import { rankGreats } from '../career/greats.js';
 import { divisionOf } from '../data/divisions.js';
 import { FORMULA, boutsOf, countryTable, everyone, firstYear, goatRows, goats, ledger, lineage, personOf, recordBook, statsOf, yearbook } from '../career/legacy.js';
-import { LADDER, ME, TITLES, YEAR, ageOf, fullName, fullRecord, orgName, orgShort, placeOf, placeWord, recordText } from '../career/world.js';
+import { LADDER, ME, TITLES, YEAR, ageOf, finishText, finishes, fullName, fullRecord, orgName, orgShort, placeOf, placeWord, recordText } from '../career/world.js';
 import { artOf } from '../data/arts.js';
 import { NATIONS } from '../data/nations.js';
 import { hash, holdFor, styleOf, temperOf } from '../engine/people.js';
@@ -18,7 +18,7 @@ const name = f => (f.first ? fullName(f) : f.last);
 const span = (a, b) => (yearOf(a) === yearOf(b) ? `${yearOf(a)}` : `${yearOf(a)}–${yearOf(b)}`);
 const recordOf = fullRecord;
 /** For the narrow column on the right: finishes under the record. */
-const recordCol = s => `${recordText(s)}<small>${s.ko} KO, ${s.sub} sub</small>`;
+const recordCol = s => `${recordText(s)}<small>${finishText(s)}</small>`;
 const amateurCell = text => { return [text.split(', ')[0], 'As an amateur']; };
 const seg = (id, at, list) => `<div class="seg tight">${list.map(([k, n]) => `<button data-do="${id}" data-v="${k}" aria-pressed="${k === at}">${n}</button>`).join('')}</div>`;
 const row = (id, lead, f, small, right, cls = '') => `<button class="table-row ${id === ME ? 'you' : ''} ${cls}" data-do="who" data-v="${id}"><b class="tabular">${lead}</b><span>${flag(f.country)} ${esc(name(f))}<small>${small}</small></span><span class="tabular">${right}</span></button>`;
@@ -177,7 +177,7 @@ export function openGreats() {
   const total = key => list.reduce((n, g) => n + key(g.stats), 0);
   openSheet({
     title: 'Your greatest fighters', full: true,
-    render: () => (list.length ? `${facts([[list.length, 'Retired'], [`${total(s => s.w)}–${total(s => s.l)}${total(s => s.d) ? `–${total(s => s.d)}` : ''}`, `Together, ${total(s => s.ko + s.sub)} early`], [total(s => s.ufc.won), 'UFC titles']])}
+    render: () => (list.length ? `${facts([[list.length, 'Retired'], [`${total(s => s.w)}–${total(s => s.l)}${total(s => s.d) ? `–${total(s => s.d)}` : ''}`, `Together, ${total(finishes)} finishes`], [total(s => s.ufc.won), 'UFC titles']])}
       <div class="podium">${list.slice(0, 3).map(g => `<button data-do="great" data-v="${g.rank}">${face(g, 'm')}<b>${esc(g.me.last)}</b><span class="tabular">${g.pts} pts</span></button>`).join('')}</div>
       <button class="btn" data-do="formula">How the points work</button>
       <div>${list.map(g => `<button class="table-row" data-do="great" data-v="${g.rank}"><b class="tabular">${g.rank}</b><span>${flag(g.me.country)} ${esc(fullName(g.me))}<small>${span(g.stats.first, g.stats.last)} · ${recordOf(g.stats)}<br>${divisionOf(g.division).name}${beltLine(g.stats) ? `<br>${beltLine(g.stats)}` : ''}</small></span><span class="tabular">${g.pts}</span></button>`).join('')}</div>`

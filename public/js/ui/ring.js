@@ -2,7 +2,7 @@
 // next, wait for you or the bot, and show what it did.
 import { app } from '../app.js';
 import { closeBout, foeOf, scoutReport } from '../career/career.js';
-import { fullName, orgShort, placeWord } from '../career/world.js';
+import { finishText, fullName, orgShort, placeWord } from '../career/world.js';
 import { artOf } from '../data/arts.js';
 import { LINES } from '../data/lines.js';
 import { decide, thinkTime } from '../engine/bot.js';
@@ -592,7 +592,7 @@ async function finish(id) {
       ${out.invite ? `<div class="message gold"><b>Your phone rings: it’s the ${out.invite.toUpperCase()}.</b> The offer is waiting in the gym.</div>` : ''}
       ${medal ? `<div class="message">${medal} at the ${out.cup}</div>` : out.cupNext ? `<div class="message">Through to the ${out.cupNext.toLowerCase()}, next week.</div>` : out.cup ? `<div class="message">Out of the ${out.cup}.</div>` : ''}
       ${out.banned ? `<div class="message">Doctor’s orders: no fights for ${plural(out.layoff, 'week')}, and no sparring for ${plural(out.banned, 'week')}.</div>` : out.layoff ? `<p class="hint">You’re off for ${plural(out.layoff, 'week')}. You can sign the next fight and train for it meanwhile.</p>` : ''}
-      <div class="facts"><div><b>${c().me.w}–${c().me.l}${c().me.d ? `–${c().me.d}` : ''}</b><span>${c().me.ko} KO, ${c().me.sub} sub</span></div><div><b>${pay ? brief(pay) : '–'}</b><span>${out.bonus ? `With a ${brief(out.bonus)} bonus` : out.winPay ? 'Purse and win bonus' : 'Purse'}</span></div><div><b>${c().pro ? `${placeWord(out.rank)} ${out.rankBefore ? moved(out.rankBefore - out.rank) : ''}` : signed(out.pts - out.ptsBefore)}</b><span>${c().pro ? (out.rankBefore !== out.rank ? `${name(out.org)}, was ${placeWord(out.rankBefore)}` : `${name(out.org)} ranking`) : 'Rating'}</span></div></div>
+      <div class="facts"><div><b>${c().me.w}–${c().me.l}${c().me.d ? `–${c().me.d}` : ''}</b><span>${finishText(c().me)}</span></div><div><b>${pay ? brief(pay) : '–'}</b><span>${out.bonus ? `With a ${brief(out.bonus)} bonus` : out.winPay ? 'Purse and win bonus' : 'Purse'}</span></div><div><b>${c().pro ? `${placeWord(out.rank)} ${out.rankBefore ? moved(out.rankBefore - out.rank) : ''}` : signed(out.pts - out.ptsBefore)}</b><span>${c().pro ? (out.rankBefore !== out.rank ? `${name(out.org)}, was ${placeWord(out.rankBefore)}` : `${name(out.org)} ranking`) : 'Rating'}</span></div></div>
       ${t.cards.length ? card : ''}
       <button class="btn primary pinned" data-do="home">Back to the gym</button>`,
     on: { home: () => leave() }

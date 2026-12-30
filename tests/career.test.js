@@ -81,6 +81,7 @@ test('contender fight, title shot, belt, defence', () => {
   if (!o.champ) crown(c.world, 'wfa', o.rank.find(id => id !== ME), c.week);
   o.next = null;
   c.me.run = 1;
+  for (const id of o.rank.slice(0, ELIMINATOR)) if (id !== ME) byId(c.world, id).run = 1; // nobody up there is on a losing run
   refreshOffers(c);
   const elim = c.offers.find(x => x.eliminator);
   assert.ok(elim && placeOf(c.world, 'wfa', elim.foe) <= ELIMINATOR);

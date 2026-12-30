@@ -6,7 +6,7 @@ import {
 } from '../career/career.js';
 import { bestOf, statsOf } from '../career/legacy.js';
 import { ROPES, STOP, TAP, GRAPPLER_TAP, STRIKER, HANDS, AMATEUR_HANDS, KNOCKDOWN, limitFor, restFor } from '../engine/bout.js';
-import { HOME_SHARE, LADDER, LAYOFF, ME, ORGS, TITLES, ageOf, byId, expected, finishes, fullName, fullRecord, ladder, onTheWayOut, orgName, orgShort, placeOf, placeWord, recordText } from '../career/world.js';
+import { HOME_SHARE, LADDER, LAYOFF, ME, ORGS, TITLES, ageOf, byId, expected, finishText, finishes, fullName, fullRecord, ladder, onTheWayOut, orgName, orgShort, placeOf, placeWord, recordText } from '../career/world.js';
 import { KIND_NOTE, artOf } from '../data/arts.js';
 import { POWER_NOTE, divisionOf } from '../data/divisions.js';
 import { NATIONS } from '../data/nations.js';
@@ -121,7 +121,7 @@ function weekBox() {
 function retiredBox() {
   const { me, medals, earned } = c(), reigns = reignsOf(c()), best = bestOf(me), top = reigns.some(r => r.t === 'ufc');
   return `<section class="card-box gold"><h3><b>${top ? 'A UFC champion' : reigns.length ? 'A champion' : 'A good career'}</b></h3>
-    <div class="facts"><div><b>${recordText(me)}</b><span>${me.ko} KO, ${me.sub} sub</span></div><div><b>${best ? `${orgShort(c().world, best[0])} ${placeWord(best[1])}` : '–'}</b><span>Best ranking</span></div><div><b>${brief(earned)}</b><span>Earned</span></div>
+    <div class="facts"><div><b>${recordText(me)}</b><span>${finishText(me)}</span></div><div><b>${best ? `${orgShort(c().world, best[0])} ${placeWord(best[1])}` : '–'}</b><span>Best ranking</span></div><div><b>${brief(earned)}</b><span>Earned</span></div>
     <div><b>${reigns.length}</b><span>Titles won</span></div><div><b>${reigns.reduce((n, r) => n + r.def, 0)}</b><span>Defences</span></div><div><b>${medals.length}</b><span>Medals</span></div></div>
     <button class="btn" data-do="goats">Your place among the greatest</button><button class="btn" data-do="greats">Your greatest fighters</button><button class="btn primary" data-do="again">Start a new career</button></section>`;
 }
@@ -191,7 +191,7 @@ export function openRanks(at = null) {
       const all = ladder(w, org, c().me), o = w.orgs[org], top = o.champ ? 0 : 1, home = all.filter(f => f.country === w.country).length;
       const row = (f, i) => {
         const place = i + top, note = o.next === f.id ? '<em class="ufc">Next title shot</em>' : !place ? `<em class="${org}">Champion</em>` : onTheWayOut(w, f) || (f.run === -2 && org !== 'nat') ? '<span class="down">Fighting for his job</span>' : !f.n ? 'New here' : f.nick ? `“${esc(f.nick)}”` : artOf(f.art).name;
-        return `<button class="table-row ${f.id === ME ? 'you' : ''}" data-do="foe" data-v="${f.id}"><b class="tabular">${place ? place : belt(org)}${moved(movedOf(c(), org, f.id, place))}</b><span>${flag(f.country)} ${esc(fullName(f))}<small>${note} · ${ageOf(f, c().week)}</small></span><span class="tabular">${recordText(f)}<small>${formDots(f.form) || `${finishes(f)} early`}</small></span></button>`;
+        return `<button class="table-row ${f.id === ME ? 'you' : ''}" data-do="foe" data-v="${f.id}"><b class="tabular">${place ? place : belt(org)}${moved(movedOf(c(), org, f.id, place))}</b><span>${flag(f.country)} ${esc(fullName(f))}<small>${note} · ${ageOf(f, c().week)}</small></span><span class="tabular">${recordText(f)}<small>${formDots(f.form) || finishText(f)}</small></span></button>`;
       };
       const line = x => `<button class="table-row bout" data-do="foe" data-v="${x.a}"><span><b>${esc(x.names[0])}</b> <span class="muted">${placeWord(x.at[0])}</span> ${x.method === 'Draw' ? 'and' : 'beat'} <b>${esc(x.names[1])}</b> <span class="muted">${placeWord(x.at[1])}</span><small>${why(x) ? `${why(x)} · ` : ''}${dateText(x.week)}</small></span><span class="muted">${endText(x)}</span></button>`;
       return `<div class="seg">${LADDER.map(k => `<button data-do="org" data-v="${k}" aria-pressed="${k === org}">${belt(k)}<br>${esc(orgShort(w, k))}</button>`).join('')}</div>
@@ -209,7 +209,7 @@ function openRecord() {
   const { history, medals, me, amateur, earned } = c(), reigns = reignsOf(c()), w = c().world;
   openSheet({
     title: 'Record',
-    render: () => `<div class="facts"><div><b>${recordText(me)}</b><span>${c().pro ? 'Professional' : 'Amateur'}</span></div><div><b>${me.ko} / ${me.sub}</b><span>KO / submissions</span></div><div><b>${amateur ? recordText(amateur) : brief(earned)}</b><span>${amateur ? 'As an amateur' : 'Earned'}</span></div></div>
+    render: () => `<div class="facts"><div><b>${recordText(me)}</b><span>${c().pro ? 'Professional' : 'Amateur'}</span></div><div><b>${finishes(me)}</b><span>Finishes</span></div><div><b>${amateur ? recordText(amateur) : brief(earned)}</b><span>${amateur ? 'As an amateur' : 'Earned'}</span></div></div>
       ${reigns.length ? `<div class="group"><h3>Titles</h3><div class="list">${reigns.map(r => `<div>${belt(r.t)}${esc(orgShort(w, r.t))} champion, ${yearOf(r.from)}${r.to === null ? ' to today' : yearOf(r.to) !== yearOf(r.from) ? ` to ${yearOf(r.to)}` : ''} <span class="muted">${plural(r.def, 'defence')}</span></div>`).join('')}</div></div>` : ''}
       ${c().path.length ? `<div class="group"><h3>The way here</h3><div class="list">${c().path.map((p, i, all) => `<div>${i && LADDER.indexOf(p.org) < LADDER.indexOf(all[i - 1].org) ? 'Back to the' : i ? 'Signed by the' : 'Turned professional with the'} ${esc(orgName(w, p.org))} <span class="muted">${dateText(p.week)}</span></div>`).join('')}</div></div>` : ''}
       ${medals.length ? `<div class="group"><h3>Medals</h3><div class="list">${medals.map(m => `<div>${{ gold: '🥇', silver: '🥈', bronze: '🥉' }[m.medal]} ${CUPS[m.cup].name}, ${yearOf(m.year * 52)}</div>`).join('')}</div></div>` : ''}

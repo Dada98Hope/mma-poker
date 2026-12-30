@@ -41,7 +41,9 @@ export const recordText = f => `${f.w}–${f.l}${f.d ? `–${f.d}` : ''}`;
 /** Wins inside the distance. */
 export const finishes = f => (f.ko || 0) + (f.sub || 0);
 /** The record with the wins that came early. */
-export const fullRecord = f => `${recordText(f)}, ${f.ko || 0} KO, ${f.sub || 0} sub`;
+/** Knockouts, stoppages and submissions together: “19 finishes”. */
+export const finishText = f => `${finishes(f)} ${finishes(f) === 1 ? 'finish' : 'finishes'}`;
+export const fullRecord = f => `${recordText(f)}, ${finishText(f)}`;
 export const traitFor = f => traitOf(f.style, f.temper, f.id);
 export const kindOf = f => artOf(f.art)?.kind || 'strike';
 

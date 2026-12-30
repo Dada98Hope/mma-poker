@@ -1,6 +1,6 @@
 {
   "name": "mma-poker",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "An MMA career from amateur to UFC champion where every fight is a heads-up poker match",
   "type": "module",
