@@ -133,6 +133,7 @@ export function recordBook(c) {
     ['Most WFA title defences', top(all, s => s.wfa.def)],
     ['Most national title defences', top(all, s => s.nat.def)],
     ['Most wins', top(all, s => s.w)],
+    ['Most finishes', top(all, early)],
     ['Most knockouts', top(all, s => s.ko)],
     ['Most submissions', top(all, s => s.sub)],
     ['Best finishing rate, 15 wins or more', top(all.filter(s => s.w >= 15), s => early(s) / s.w), v => `${Math.round(v * 100)}%`],

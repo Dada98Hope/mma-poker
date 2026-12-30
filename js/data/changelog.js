@@ -2,6 +2,10 @@
 // When releasing, add an entry here and set the same version in package.json (a test checks they match).
 export const CHANGELOG = [
   {
+    version: '1.1.1', date: '2026-12-30', title: 'Finishes',
+    changes: ['Records now show finishes: knockouts, stoppages and submissions in one number.']
+  },
+  {
     version: '1.1.0', date: '2026-12-30', title: 'New faces, new names',
     changes: [
       'Thousands of new first names and surnames across all 28 countries.',
